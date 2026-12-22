@@ -55,6 +55,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { name: "google-site-verification", content: "xI96y6175ibklcmGL_HYjDcvMF5G4buxaKj3KDz7N5M" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sanjai Mariyappan — AI & Data Science Engineer" },
       { name: "description", content: "Portfolio of Sanjai Mariyappan — Final-year AI & Data Science engineer building intelligent products, automation systems, and data-driven solutions." },
