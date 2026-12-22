@@ -9,19 +9,36 @@ import {
 } from "lucide-react";
 import portrait from "@/assets/sanjai-portrait.jpg";
 
+const SITE_URL = "https://sanjaii-portfolio.vercel.app";
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sanjai Mariyappan",
+  alternateName: ["Sanjai M", "sanjaimariyappan"],
+  url: SITE_URL + "/",
+  image: new URL(portrait, SITE_URL).href,
+  sameAs: ["https://linkedin.com/in/sanjai-m-395aba353", "https://github.com/sanjaimari46-commits", "https://github.com/SanjaiM06"],
+};
+
 export const Route = createFileRoute("/")(({
   head: () => ({
     meta: [
-      { title: "Sanjai M — AI & Data Science Engineer" },
-      { name: "description", content: "Sanjai M — Final-year AI & Data Science engineer. Building AI-driven products, automation systems, and data-powered solutions." },
-      { property: "og:title", content: "Sanjai M — AI & Data Science Engineer" },
+      { title: "Sanjai Mariyappan — AI & Data Science Engineer" },
+      { name: "description", content: "Sanjai Mariyappan — Final-year AI & Data Science engineer. Building AI-driven products, automation systems, and data-powered solutions." },
+      { property: "og:title", content: "Sanjai Mariyappan — AI & Data Science Engineer" },
       { property: "og:description", content: "Portfolio: AI, ML, Automation and Full-Stack projects with measurable impact." },
-      { property: "og:image", content: "/og-preview.jpg" },
+      { property: "og:image", content: new URL(portrait, SITE_URL).href },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL + "/" },
+      { property: "og:site_name", content: "Sanjai Mariyappan" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "twitter:image", content: new URL(portrait, SITE_URL).href },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Sanjai M — AI & Data Science Engineer" },
+      { name: "twitter:title", content: "Sanjai Mariyappan — AI & Data Science Engineer" },
       { name: "twitter:description", content: "Final-year AI & DS engineer building intelligent products." },
     ],
+    links: [{ rel: "canonical", href: SITE_URL + "/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(person) }],
   }),
   component: Portfolio,
 } as any));
@@ -456,7 +473,7 @@ function Portfolio() {
             </Reveal>
             <Reveal delay={0.1}>
               <h1 className="mt-6 font-display text-6xl font-semibold tracking-tight sm:text-7xl lg:text-[88px] lg:leading-[0.95]">
-                Hi, I'm <span className="text-gradient animate-gradient">Sanjai M</span>.
+                Hi, I'm <span className="text-gradient animate-gradient">Sanjai Mariyappan</span>.
               </h1>
             </Reveal>
             <Reveal delay={0.2}>
@@ -509,7 +526,7 @@ function Portfolio() {
                   <div className="relative rounded-2xl p-[2px]">
                     <img
                       src={portrait}
-                      alt="Portrait of Sanjai M"
+                      alt="Portrait of Sanjai Mariyappan"
                       className="aspect-[4/5] w-full rounded-2xl object-cover"
                       loading="eager"
                     />
@@ -906,7 +923,7 @@ function Portfolio() {
           <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
             <div>
               <div className="font-display text-lg font-semibold">
-                <span className="text-gradient">Sanjai M</span>
+                <span className="text-gradient">Sanjai Mariyappan</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
                 Building intelligent solutions through AI, Data, and Innovation.
@@ -926,7 +943,7 @@ function Portfolio() {
             </div>
           </div>
           <div className="mt-8 text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Sanjai M. Crafted with care.
+            © {new Date().getFullYear()} Sanjai Mariyappan. Crafted with care.
           </div>
         </div>
       </footer>
