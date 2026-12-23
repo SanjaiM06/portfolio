@@ -10,21 +10,34 @@ import {
 import portrait from "@/assets/sanjai-portrait.jpg";
 
 const SITE_URL = "https://sanjaii-portfolio.vercel.app";
+const BIO = "Sanjai Mariyappan is a final-year B.Tech student in Artificial Intelligence and Data Science at CARE College of Engineering, Tiruchirappalli, Tamil Nadu, India, with experience in machine learning, data analysis, industrial process optimization and automation.";
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": SITE_URL + "/#person",
+  description: BIO,
+  jobTitle: "AI & Data Science Student",
+  affiliation: { "@type": "CollegeOrUniversity", name: "CARE College of Engineering" },
+  knowsAbout: ["Python", "SQL", "Machine Learning", "Data Analytics", "Process Optimization", "Automation"],
   name: "Sanjai Mariyappan",
   alternateName: ["Sanjai M", "sanjaimariyappan"],
   url: SITE_URL + "/",
   image: new URL(portrait, SITE_URL).href,
   sameAs: ["https://www.linkedin.com/in/sanjai-mariyappan-395aba353", "https://github.com/SanjaiM06"],
 };
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    { "@type": "WebSite", "@id": SITE_URL + "/#website", url: SITE_URL + "/", name: "Sanjai Mariyappan", alternateName: "Sanjai Mariyappan Portfolio", publisher: { "@id": person["@id"] } },
+    { "@type": "ProfilePage", "@id": SITE_URL + "/#profile", url: SITE_URL + "/", name: "Sanjai Mariyappan — AI & Data Science Portfolio", description: BIO, mainEntity: { "@id": person["@id"] }, isPartOf: { "@id": SITE_URL + "/#website" } },
+  ],
+};
 
 export const Route = createFileRoute("/")(({
   head: () => ({
     meta: [
       { title: "Sanjai Mariyappan — AI & Data Science Engineer" },
-      { name: "description", content: "Sanjai Mariyappan — Final-year AI & Data Science engineer. Building AI-driven products, automation systems, and data-powered solutions." },
+      { name: "description", content: BIO },
       { property: "og:title", content: "Sanjai Mariyappan — AI & Data Science Engineer" },
       { property: "og:description", content: "Portfolio: AI, ML, Automation and Full-Stack projects with measurable impact." },
       { property: "og:image", content: new URL(portrait, SITE_URL).href },
@@ -38,7 +51,7 @@ export const Route = createFileRoute("/")(({
       { name: "twitter:description", content: "Final-year AI & DS engineer building intelligent products." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/" }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(person) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
   }),
   component: Portfolio,
 } as any));
@@ -273,13 +286,13 @@ const EXPERIENCE = [
     company: "Rane Brake Lining Limited",
     role: "Industry Project Intern",
     period: "Jul 2025 — Aug 2025",
-    points: ["Reduced travel distance by 40%", "Optimized container path flow across 9 product grades", "Proposed AGV-based automation strategy"],
+    points: ["Analyzed material bin sequences and trolley travel paths across product grades", "Developed container path optimization using nearest-neighbor sequencing within fixed mixing cycles", "Compared baseline and optimized travel distances and proposed automation improvements"],
   },
   {
     company: "Atom Training Labs",
     role: "Data Science Intern",
     period: "Jun 2025",
-    points: ["Built Diabetes Risk Prediction model (76.62% accuracy)", "End-to-end ML pipeline on 768 patient records", "Imputation, scaling, evaluation with F1, precision & recall"],
+    points: ["Developed a diabetes risk prediction model using 768 patient records", "Performed data preprocessing, missing-value imputation and feature scaling", "Evaluated model performance using accuracy, precision, recall and F1 score (reported accuracy: 76.62%)"],
   },
 ];
 
@@ -526,7 +539,8 @@ function Portfolio() {
                   <div className="relative rounded-2xl p-[2px]">
                     <img
                       src={portrait}
-                      alt="Portrait of Sanjai Mariyappan"
+                      alt="Sanjai Mariyappan, AI and Data Science student at CARE College of Engineering"
+                      fetchPriority="high"
                       className="aspect-[4/5] w-full rounded-2xl object-cover"
                       loading="eager"
                     />
@@ -592,7 +606,7 @@ function Portfolio() {
           <Reveal>
             <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               <p>
-                Growing up, I was fascinated by how machines could learn from data — not just follow instructions, but <span className="text-foreground font-medium">discover patterns humans miss</span>. That curiosity pulled me into B.Tech AI & Data Science at <span className="text-foreground font-medium">CARE College of Engineering, Trichy</span> (CGPA 8.21).
+                {BIO}
               </p>
               <p>
                 My turning point came during my internship at Rane Brake Lining, where a simple path-flow model reduced factory travel by <span className="text-foreground">40%</span>. That's when I realized AI isn't about algorithms on paper — it's about <span className="text-foreground">people getting home earlier</span>.
@@ -752,7 +766,8 @@ function Portfolio() {
                     </div>
                   </div>
                 </div>
-                <ul className="mt-5 space-y-2">
+                <h4 className="mt-5 text-sm font-semibold">Key responsibilities</h4>
+                <ul className="mt-2 space-y-2">
                   {e.points.map((p) => (
                     <li key={p} className="flex items-start gap-2 text-sm">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-primary" />
