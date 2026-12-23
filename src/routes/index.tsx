@@ -17,7 +17,7 @@ const person = {
   alternateName: ["Sanjai M", "sanjaimariyappan"],
   url: SITE_URL + "/",
   image: new URL(portrait, SITE_URL).href,
-  sameAs: ["https://linkedin.com/in/sanjai-m-395aba353", "https://github.com/sanjaimari46-commits", "https://github.com/SanjaiM06"],
+  sameAs: ["https://www.linkedin.com/in/sanjai-mariyappan-395aba353", "https://github.com/SanjaiM06"],
 };
 
 export const Route = createFileRoute("/")(({
@@ -233,7 +233,7 @@ const PROJECTS = [
     tech: ["Python", "Streamlit", "MySQL", "ConvLSTM"],
     highlights: ["Unified marine datasets", "AI forecasting", "Biodiversity hotspot visualization"],
     accent: "from-[color:var(--cyan)] to-[color:var(--indigo)]",
-    github: "https://github.com/sanjaimari46-commits",
+    github: "https://github.com/SanjaiM06",
     live: null,
   },
   {
@@ -243,7 +243,7 @@ const PROJECTS = [
     tech: ["n8n", "Groq AI", "Whisper AI"],
     highlights: ["Voice assistant", "Expense tracking", "Reminders", "PDF analysis"],
     accent: "from-[color:var(--purple)] to-[color:var(--cyan)]",
-    github: "https://github.com/sanjaimari46-commits",
+    github: "https://github.com/SanjaiM06",
     live: null,
   },
   {
@@ -253,7 +253,7 @@ const PROJECTS = [
     tech: ["CNN", "Flask", "MySQL", "PHP"],
     highlights: ["Disease detection", "Seed recommendation", "Yield prediction", "Marketplace"],
     accent: "from-[color:var(--indigo)] to-[color:var(--purple)]",
-    github: "https://github.com/sanjaimari46-commits",
+    github: "https://github.com/SanjaiM06",
     live: null,
   },
   {
@@ -263,7 +263,7 @@ const PROJECTS = [
     tech: ["TF-IDF", "Cosine Similarity", "Flask"],
     highlights: ["30,000+ projects", "Personalized recommendations", "Skill matching"],
     accent: "from-[color:var(--cyan)] to-[color:var(--purple)]",
-    github: "https://github.com/sanjaimari46-commits",
+    github: "https://github.com/SanjaiM06",
     live: null,
   },
 ];
@@ -503,8 +503,8 @@ function Portfolio() {
             <Reveal delay={0.5}>
               <div className="mt-8 flex items-center gap-3">
                 {[
-                  { Icon: Github, href: "https://github.com/sanjaimari46-commits", label: "GitHub" },
-                  { Icon: Linkedin, href: "https://linkedin.com/in/sanjai-m-395aba353", label: "LinkedIn" },
+                  { Icon: Github, href: "https://github.com/SanjaiM06", label: "GitHub" },
+                  { Icon: Linkedin, href: "https://www.linkedin.com/in/sanjai-mariyappan-395aba353", label: "LinkedIn" },
                   { Icon: Mail, href: "mailto:sanjaimari46@gmail.com", label: "Email" },
                 ].map(({ Icon, href, label }) => (
                   <a key={label} aria-label={label} href={href} target="_blank" rel="noreferrer"
@@ -727,7 +727,7 @@ function Portfolio() {
         </div>
         <Reveal delay={0.2}>
           <div className="mt-8 text-center">
-            <MagneticButton href="https://github.com/sanjaimari46-commits" target="_blank" variant="outline">
+            <MagneticButton href="https://github.com/SanjaiM06" target="_blank" variant="outline">
               <Github className="h-4 w-4" /> View All on GitHub
             </MagneticButton>
           </div>
@@ -887,8 +887,8 @@ function Portfolio() {
                 { Icon: Mail, label: "Email", val: "sanjaimari46@gmail.com", href: "mailto:sanjaimari46@gmail.com" },
                 { Icon: Phone, label: "Phone", val: "+91 82206 33785", href: "tel:+918220633785" },
                 { Icon: MapPin, label: "Location", val: "Trichy, India" },
-                { Icon: Linkedin, label: "LinkedIn", val: "linkedin.com/in/sanjai-m-395aba353", href: "https://linkedin.com/in/sanjai-m-395aba353" },
-                { Icon: Github, label: "GitHub", val: "github.com/sanjaimari46-commits", href: "https://github.com/sanjaimari46-commits" },
+                { Icon: Linkedin, label: "LinkedIn", val: "linkedin.com/in/sanjai-mariyappan-395aba353", href: "https://www.linkedin.com/in/sanjai-mariyappan-395aba353" },
+                { Icon: Github, label: "GitHub", val: "github.com/SanjaiM06", href: "https://github.com/SanjaiM06" },
               ].map(({ Icon, label, val, href }) => {
                 const content = (
                   <motion.div whileHover={{ x: 4 }} className="flex items-center gap-4 rounded-2xl glass p-4 shadow-glass">
@@ -931,8 +931,8 @@ function Portfolio() {
             </div>
             <div className="flex items-center gap-2">
               {[
-                { Icon: Github, href: "https://github.com/sanjaimari46-commits", label: "GitHub" },
-                { Icon: Linkedin, href: "https://linkedin.com/in/sanjai-m-395aba353", label: "LinkedIn" },
+                { Icon: Github, href: "https://github.com/SanjaiM06", label: "GitHub" },
+                { Icon: Linkedin, href: "https://www.linkedin.com/in/sanjai-mariyappan-395aba353", label: "LinkedIn" },
                 { Icon: Mail, href: "mailto:sanjaimari46@gmail.com", label: "Email" },
               ].map(({ Icon, href, label }) => (
                 <a key={label} aria-label={label} href={href} target="_blank" rel="noreferrer"
