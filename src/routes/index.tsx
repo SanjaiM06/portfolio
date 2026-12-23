@@ -5,7 +5,7 @@ import {
   Github, Linkedin, Mail, MapPin, Phone, Download, ArrowRight, ArrowUp,
   Sun, Moon, Sparkles, Brain, Database, Code2, Wrench, Bot, Globe,
   Trophy, GraduationCap, Briefcase, Users, Rocket, ExternalLink, Send,
-  Calendar, Award, ChevronDown, Menu, X, Star, MessageSquare,
+  Calendar, Award, ChevronDown, Menu, X, MessageSquare,
 } from "lucide-react";
 import portrait from "@/assets/sanjai-portrait.jpg";
 
@@ -36,9 +36,9 @@ const structuredData = {
 export const Route = createFileRoute("/")(({
   head: () => ({
     meta: [
-      { title: "Sanjai Mariyappan — AI & Data Science Engineer" },
+      { title: "Sanjai Mariyappan — AI & Data Science Portfolio" },
       { name: "description", content: BIO },
-      { property: "og:title", content: "Sanjai Mariyappan — AI & Data Science Engineer" },
+      { property: "og:title", content: "Sanjai Mariyappan — AI & Data Science Portfolio" },
       { property: "og:description", content: "Portfolio: AI, ML, Automation and Full-Stack projects with measurable impact." },
       { property: "og:image", content: new URL(portrait, SITE_URL).href },
       { property: "og:type", content: "website" },
@@ -47,8 +47,8 @@ export const Route = createFileRoute("/")(({
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "twitter:image", content: new URL(portrait, SITE_URL).href },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Sanjai Mariyappan — AI & Data Science Engineer" },
-      { name: "twitter:description", content: "Final-year AI & DS engineer building intelligent products." },
+      { name: "twitter:title", content: "Sanjai Mariyappan — AI & Data Science Portfolio" },
+      { name: "twitter:description", content: "Final-year AI & DS student building intelligent products." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/" }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
@@ -105,7 +105,7 @@ function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
-      setN(Math.round(value * eased));
+      setN(Number((value * eased).toFixed(Number.isInteger(value) ? 0 : 1)));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -172,7 +172,7 @@ function MagneticButton({ children, href, onClick, variant = "primary", download
 }
 
 /* ---------------- Data ---------------- */
-const TITLES = ["AI Engineer", "Data Scientist", "Machine Learning Enthusiast", "Automation Developer", "Full Stack Developer"];
+const TITLES = ["B.Tech AI & DS Student", "Machine Learning Enthusiast", "Workflow Automation Developer"];
 
 const NAV = [
   { id: "about", label: "About" },
@@ -187,25 +187,26 @@ const NAV = [
 
 const STATS = [
   { value: 30000, suffix: "+", label: "Records Processed" },
-  { value: 40, suffix: "%", label: "Efficiency Gained" },
-  { value: 1, suffix: "", label: "National Winner" },
-  { value: 2, suffix: "+", label: "Industry Internships" },
+  { value: 32.2, suffix: "%", label: "Shorter RD9035 Route" },
+  { value: 1, suffix: "", label: "Project Expo Win" },
+  { value: 3, suffix: "", label: "Internships" },
   { value: 120, suffix: "+", label: "Students Impacted" },
 ];
 
 const TIMELINE = [
   { year: "2023", title: "Started B.Tech AI & DS", body: "Joined CARE College of Engineering, Trichy." },
-  { year: "2025", title: "Industry Intern — Rane Brake Lining", body: "Optimized container path flow, reduced travel distance by 40%." },
+  { year: "2025", title: "Industry Intern — Rane Brake Lining", body: "Compared trolley routes across nine grades. The RD9035 route was 32.2% shorter." },
   { year: "2025", title: "Data Science Intern — Atom Training Labs", body: "Built diabetes risk model with 76.62% accuracy." },
   { year: "2025", title: "Smart India Hackathon Projects", body: "IGNIRA & CARE NEXORA across 2 problem statements." },
-  { year: "2026", title: "EMICA'26 National Winner", body: "1st place at national-level technical symposium." },
-  { year: "2026", title: "President — Data Analytics Club", body: "Leading data science initiatives at CARE." },
+  { year: "2025", title: "President — Data Analytics Club", body: "Organised four workshops for 120+ students." },
+  { year: "2026", title: "EMICA'26 Project Expo Winner", body: "1st place at national-level technical symposium." },
+  { year: "2026", title: "Robotics & IoT Intern — CARE AICTE IDEA Lab", body: "Prototyped an autonomous firefighting robot with Arduino." },
 ];
 
 const SKILLS = [
   {
     icon: Brain, title: "AI & Machine Learning",
-    items: ["Python", "Scikit-Learn", "CNN", "Random Forest", "Logistic Regression", "TensorFlow"],
+    items: ["Python", "Scikit-Learn", "CNN", "Random Forest", "Logistic Regression", "TensorFlow", "Gradient Boosting", "NLP", "RAG"],
   },
   {
     icon: Database, title: "Data Science",
@@ -221,11 +222,11 @@ const SKILLS = [
   },
   {
     icon: Database, title: "Database",
-    items: ["MySQL", "SQL"],
+    items: ["MySQL", "SQL", "MongoDB", "Firebase"],
   },
   {
     icon: Wrench, title: "Tools",
-    items: ["Git/GitHub", "VS Code", "Figma", "Canva", "Blender"],
+    items: ["Arduino", "Git/GitHub", "VS Code", "Figma", "Canva", "Blender"],
   },
 ];
 
@@ -240,13 +241,27 @@ const CERTIFICATIONS = [
 
 const PROJECTS = [
   {
+    name: "FarmSight", tag: "Machine Learning", tagline: "Crop recommendations and yield predictions with live weather data",
+    tech: ["Python", "Flask", "MySQL", "Scikit-learn"],
+    highlights: ["Random Forest crop recommendations", "Gradient Boosting yield estimates", "OpenWeatherMap and Chart.js dashboards"],
+    accent: "from-[color:var(--cyan)] to-[color:var(--indigo)]",
+    github: "https://github.com/SanjaiM06/farmsite", live: null,
+  },
+  {
+    name: "Diabetes Risk Prediction", tag: "Data Science", tagline: "Comparing classification models on 768 records",
+    tech: ["Python", "Pandas", "Scikit-learn"],
+    highlights: ["Exploratory data analysis", "Random Forest and Logistic Regression", "76.62% accuracy in the project evaluation"],
+    accent: "from-[color:var(--purple)] to-[color:var(--cyan)]",
+    github: "https://github.com/SanjaiM06/diabetes-risk-prediction", live: null,
+  },
+  {
     name: "IGNIRA",
     tag: "Smart India Hackathon",
     tagline: "AI-Driven Unified Data Platform for Oceanographic & Fisheries Insights",
     tech: ["Python", "Streamlit", "MySQL", "ConvLSTM"],
     highlights: ["Unified marine datasets", "AI forecasting", "Biodiversity hotspot visualization"],
     accent: "from-[color:var(--cyan)] to-[color:var(--indigo)]",
-    github: "https://github.com/SanjaiM06",
+    github: null,
     live: null,
   },
   {
@@ -256,7 +271,7 @@ const PROJECTS = [
     tech: ["n8n", "Groq AI", "Whisper AI"],
     highlights: ["Voice assistant", "Expense tracking", "Reminders", "PDF analysis"],
     accent: "from-[color:var(--purple)] to-[color:var(--cyan)]",
-    github: "https://github.com/SanjaiM06",
+    github: "https://github.com/SanjaiM06/smart-life-assistant",
     live: null,
   },
   {
@@ -266,60 +281,52 @@ const PROJECTS = [
     tech: ["CNN", "Flask", "MySQL", "PHP"],
     highlights: ["Disease detection", "Seed recommendation", "Yield prediction", "Marketplace"],
     accent: "from-[color:var(--indigo)] to-[color:var(--purple)]",
-    github: "https://github.com/SanjaiM06",
+    github: null,
     live: null,
   },
   {
-    name: "ProjectTree",
+    name: "ProjecTree",
     tag: "Recommender",
     tagline: "Project recommendation engine over 30,000+ records",
     tech: ["TF-IDF", "Cosine Similarity", "Flask"],
-    highlights: ["30,000+ projects", "Personalized recommendations", "Skill matching"],
+    highlights: ["30,000+ projects", "Personalized recommendations", "RAG chatbot for project questions"],
     accent: "from-[color:var(--cyan)] to-[color:var(--purple)]",
-    github: "https://github.com/SanjaiM06",
+    github: "https://github.com/SanjaiM06/projectree",
     live: null,
   },
 ];
 
 const EXPERIENCE = [
   {
+    company: "CARE AICTE IDEA Lab",
+    role: "Robotics & IoT Intern",
+    period: "Jun 2026 — Aug 2026",
+    points: ["Worked on the design and implementation of an autonomous firefighting robot using Arduino", "Used lab equipment to prototype and test the robot during development"],
+  },
+  {
     company: "Rane Brake Lining Limited",
     role: "Industry Project Intern",
     period: "Jul 2025 — Aug 2025",
-    points: ["Analyzed material bin sequences and trolley travel paths across product grades", "Developed container path optimization using nearest-neighbor sequencing within fixed mixing cycles", "Compared baseline and optimized travel distances and proposed automation improvements"],
+    points: ["Analyzed material bin sequences and trolley travel paths across product grades", "Developed container path optimization using nearest-neighbor sequencing within fixed mixing cycles", "Documented a 32.2% shorter trolley route for RD9035 and proposed an automated guided vehicle (AGV) roadmap"],
   },
   {
-    company: "Atom Training Labs",
+    company: "Atom Training Labs (Atom Systems Pvt. Ltd.)",
     role: "Data Science Intern",
     period: "Jun 2025",
-    points: ["Developed a diabetes risk prediction model using 768 patient records", "Performed data preprocessing, missing-value imputation and feature scaling", "Evaluated model performance using accuracy, precision, recall and F1 score (reported accuracy: 76.62%)"],
+    points: ["Compared Random Forest and Logistic Regression for diabetes risk prediction using 768 records", "Performed data preprocessing, missing-value imputation and feature scaling", "Evaluated model performance using accuracy, precision, recall and F1 score (reported accuracy: 76.62%)"],
   },
 ];
 
 const ACHIEVEMENTS = [
-  { icon: "🏆", title: "EMICA'26 National Winner", sub: "1st Place — Tamilnadu College of Engineering · 2026" },
+  { icon: "🏆", title: "EMICA'26 Project Expo Winner", sub: "1st Place — Tamilnadu College of Engineering · March 2026" },
+  { icon: "🏅", title: "Top 10 Team — 24-Hour Hackathon", sub: "Dhanalakshmi Srinivasan University · 2026" },
   { icon: "🏅", title: "Smart India Hackathon", sub: "Participant — IGNIRA & CARE NEXORA across 2 problem statements" },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote: "Sanjai demonstrated exceptional analytical thinking during his internship. His container path optimization reduced our operational travel distance by 40% — a measurable, immediate impact.",
-    name: "Industry Mentor",
-    role: "Rane Brake Lining Limited",
-    initials: "RBL",
-  },
-  {
-    quote: "Built a complete end-to-end ML pipeline independently. His diabetes risk model showed strong understanding of real-world data preprocessing and evaluation metrics.",
-    name: "Training Lead",
-    role: "Atom Training Labs",
-    initials: "ATL",
-  },
-  {
-    quote: "As club president, Sanjai organized Data Alchemy and ML Forge workshops that genuinely upskilled 120+ students. His ability to teach complex topics simply is rare.",
-    name: "Faculty Advisor",
-    role: "CARE College of Engineering",
-    initials: "CCE",
-  },
+const HIGHLIGHTS = [
+  { name: "Route optimisation", role: "Rane Brake Lining Limited", initials: "RBL", quote: "I compared trolley paths for nine product grades while keeping each mixing cycle intact. The revised RD9035 route saved 280 cm per trip." },
+  { name: "Project discovery", role: "ProjecTree", initials: "PT", quote: "I used TF-IDF and cosine similarity to match students with projects from 30,000+ records. A chatbot explains the recommendations using retrieved project details." },
+  { name: "Bilingual automation", role: "Smart Life Assistant", initials: "AI", quote: "I connected Telegram to n8n so users can track expenses and schedule reminders with Tamil or English voice messages." },
 ];
 
 /* ---------------- Page ---------------- */
@@ -497,7 +504,7 @@ function Portfolio() {
             </Reveal>
             <Reveal delay={0.3}>
               <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
-                Final-year AI & Data Science student who cut factory travel distance by <span className="text-foreground font-medium">40%</span> at Rane Brake Lining, built a recommender over <span className="text-foreground font-medium">30,000+ records</span>, and won a national-level hackathon — all before graduating.
+                I’m a final-year AI & Data Science student at CARE College of Engineering. I build machine learning tools and automation workflows, from a project recommender covering <span className="text-foreground font-medium">30,000+ records</span> to a Telegram assistant that understands Tamil and English.
               </p>
             </Reveal>
             <Reveal delay={0.4}>
@@ -601,7 +608,7 @@ function Portfolio() {
       </section>
 
       {/* ABOUT */}
-      <Section id="about" eyebrow="About" title="Engineer at the intersection of AI, data and craft." subtitle="Why I chose this path.">
+      <Section id="about" eyebrow="About" title="From factory routes to student workshops" subtitle="B.Tech in AI & Data Science · 2023–2027">
         <div className="grid gap-10 lg:grid-cols-2">
           <Reveal>
             <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -609,10 +616,10 @@ function Portfolio() {
                 {BIO}
               </p>
               <p>
-                My turning point came during my internship at Rane Brake Lining, where a simple path-flow model reduced factory travel by <span className="text-foreground">40%</span>. That's when I realized AI isn't about algorithms on paper — it's about <span className="text-foreground">people getting home earlier</span>.
+                At Rane Brake Lining, I studied how a trolley moved between material bins. By changing the order of stops within fixed mixing cycles, I found a route for grade RD9035 that was <span className="text-foreground">32.2% shorter</span> (870 cm to 590 cm).
               </p>
               <p>
-                Today I bridge the gap between ML research and shipped products: <span className="text-foreground">automation pipelines, intelligent web apps, and data systems</span> that real teams rely on every day.
+                As president of the Data Analytics Club, I’ve organised four workshops for over 120 students and mentored juniors working on their first Python and machine learning projects.
               </p>
             </div>
           </Reveal>
@@ -716,14 +723,14 @@ function Portfolio() {
                 </div>
                 {/* GitHub / Live links */}
                 <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                  <a
+                  {p.github && <a
                     href={p.github}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-full glass px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <Github className="h-3.5 w-3.5" /> View Code
-                  </a>
+                  </a>}
                   {p.live && (
                     <a
                       href={p.live}
@@ -818,18 +825,13 @@ function Portfolio() {
         </div>
       </Section>
 
-      {/* TESTIMONIALS */}
-      <Section id="testimonials" eyebrow="Testimonials" title="What mentors say" subtitle="Feedback from those I've worked with.">
+      {/* HIGHLIGHTS */}
+      <Section id="highlights" eyebrow="Highlights" title="How I solved three practical problems">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
+          {HIGHLIGHTS.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>
               <motion.div whileHover={{ y: -5 }} className="h-full rounded-3xl glass p-6 shadow-glass flex flex-col">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, j) => (
-                    <Star key={j} className="h-4 w-4 fill-[color:var(--indigo)] text-[color:var(--indigo)]" />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">"{t.quote}"</p>
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{t.quote}</p>
                 <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground text-xs font-bold flex-shrink-0">
                     {t.initials}
@@ -859,7 +861,7 @@ function Portfolio() {
               </div>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {["Conducted Data Alchemy workshop", "Conducted ML Forge workshop", "Reached 120+ students", "Drove practical data science initiatives"].map((p) => (
+              {["Organised Data Alchemy and ML Forge", "Led DataBuzz and DataXplore", "Reached 120+ students across four workshops", "Mentored juniors in Python and machine learning"].map((p) => (
                 <li key={p} className="flex items-start gap-2 text-sm">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-primary" />
                   <span className="text-muted-foreground">{p}</span>
